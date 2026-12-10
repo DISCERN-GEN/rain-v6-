@@ -42,13 +42,17 @@ function audition(samples) {
   return new Blob([buffer], {type:'audio/wav'})
 }
 render.onclick = async () => {
+  if (!source.files[0]) return
   source.disabled = render.disabled = true
+  clear(master)
+  master.hidden = true
   let worker
   let ctx
   try {
     status.textContent = 'Rendering on this device…'
     ctx = new AudioContext({sampleRate:48000})
     const audio = await ctx.decodeAudioData(await source.files[0].arrayBuffer())
+    if (audio.sampleRate !== 48000) throw Error('This device did not supply 48 kHz PCM. Render blocked.')
     if (audio.numberOfChannels > 2) throw Error('Choose a mono or stereo recording for this audition.')
     const left = audio.getChannelData(0)
     const right = audio.getChannelData(audio.numberOfChannels - 1)
@@ -61,6 +65,7 @@ render.onclick = async () => {
     const result = await new Promise((resolve, reject) => {
       worker.onmessage = ({data}) => data.error ? reject(Error(data.error)) : resolve(data.output)
       worker.onerror = () => reject(Error('The local render worker stopped.'))
+      worker.onmessageerror = () => reject(Error('The local render result could not be decoded.'))
       worker.postMessage(pcm, [pcm.buffer])
     })
     clear(master)
@@ -71,8 +76,9 @@ render.onclick = async () => {
     status.textContent = error.message
   } finally {
     worker?.terminate()
-    source.disabled = render.disabled = false
-    if (ctx) await ctx.close()
+    source.disabled = false
+    render.disabled = !source.files[0]
+    if (ctx) await ctx.close().catch(() => {})
   }
 }
 original.onplay = () => master.pause()
