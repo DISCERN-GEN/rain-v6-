@@ -12,6 +12,17 @@ Tool selection is modular: use versioned capability adapters for best-fit restor
 
 The UI must expose the song-to-release lifecycle as a cohesive workspace across desktop and mobile rather than treating advanced functions as mastering extras. Existing scope and qualification rows below are required capabilities, not proof of implementation. No new tool or capability is represented as integrated by this directive alone.
 
+### Musical intelligence — a cross-session capability
+
+Artist clarification, 2026-12-10: RAIN must be emotionally and groove intelligent, understanding artistic intent rather than operating merely as a mathematical rule-based engine. Musical intelligence governs decisions throughout the canonical song-to-release session, not just mastering.
+
+- Intent: combine the artist's natural-language direction, explicit constraints, references, genre/context and optional learned artist preferences. Separate observations from uncertain interpretations; ask when a material artistic choice is ambiguous.
+- Emotional intelligence: estimate expressive cues and their evolution across phrases and sections (tension/release, dynamics, intimacy, energy, timbre and vocal expression). Treat these as contextual musical interpretations, never objective measurements of an artist's internal emotional state.
+- Groove intelligence: analyze pulse, swing, microtiming, syncopation, accents, transient envelopes and rhythmic interactions among stems. Preserve intentional timing and dynamics; do not automatically quantize, flatten or maximize loudness.
+- Decision layer: use qualified learned audio models and contextual reasoning to propose bounded actions, including deliberate non-intervention. Deterministic DSP and numerical constraints implement and verify approved actions; they are not substitutes for musical judgment. Keep unqualified inference disabled and disclose fallback behavior.
+- Shared intelligence: record intent, evidence, confidence, artist overrides and approved decisions against the exact asset/revision. Carry these forward across restoration, stem work, vocal production, mixing, mastering, spatial processing and release variants; invalidate stale observations when inputs change. Artist approval remains authoritative.
+- Qualification: compare the same input under contrasting artist directions, matched loudness, and independent blind listening. Test preservation of swing/microtiming, transient contrast, vocal expression, sectional dynamic arcs and intended silence. Include human and AI-generated recordings across genres, ambiguous requests, already excellent mixes and conflicting technical constraints. Verify measurable safety limits separately from subjective preference. No claim of genuine emotional intelligence or groove preservation is qualified by a LUFS score or synthetic smoke fixture alone.
+
 Reference snapshot 086199fb3cbb1fbd7913a1b7f68a72529eb01b7a of [the infrastructure repository](https://github.com/ThatGuy-Productions/RAIN-V6-AI-AUDIO-TRANSFORMATION-MASTERING-AND-DISTRIBUTION-INFRUSTRUCTURE/tree/086199fb3cbb1fbd7913a1b7f68a72529eb01b7a). The new repository preserves the proprietary attribution of the RainDSP source and matching published binary. The older web beta supplies additional workflows to inventory, including South African release metadata and payment paths.
 
 | Artist workflow | Design from the source documents | Evidence required for release |
