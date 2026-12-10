@@ -1,0 +1,18 @@
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const {createHash} = require('node:crypto')
+const RainDSP = require('../studio/engine/rain_dsp.js')
+const render = require('../studio/render.js')
+async function main() {
+  const bytes = fs.readFileSync(require.resolve('../studio/engine/rain_dsp.wasm'))
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), '6a127a2770aa1330871f4f47835b4c364051ef9b2135d0e048a55badd5b6d32e')
+  const engine = await RainDSP({wasmBinary: bytes})
+  const signal = Float64Array.from({length: 96000}, (_, i) => 0.1 * Math.sin(Math.floor(i / 2) * 0.1))
+  const a = render(engine, signal)
+  assert.equal(a.length, signal.length)
+  assert.ok(a.every(Number.isFinite))
+  assert.ok(a.some(value => Math.abs(value) > 0.001))
+  assert.deepEqual(a, render(engine, signal))
+  console.log('Engine hash, duration, finite audible output and repeatability passed.')
+}
+main().catch(error => { console.error(error); process.exitCode = 1 })
