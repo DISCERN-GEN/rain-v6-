@@ -1,7 +1,27 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RAIN V6 · Listening room</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#101919;color:#eef3ed;font:1rem/1.5 system-ui}main{max-width:52rem;margin:0 auto;padding:clamp(1rem,5vw,4rem)}header{color:#8ed8bc;letter-spacing:.12em}h1{font-size:clamp(2rem,7vw,4rem);font-weight:520;margin:.4em 0}section{padding:1.2rem 0;border-top:1px solid #425650}input,audio{display:block;width:100%;margin:.8rem 0}button{background:#9be4c4;border:0;border-radius:.4rem;padding:.85rem 1.3rem;color:#102820;font:inherit}button:disabled{opacity:.5}label{display:block}</style>
-<main><header>R∞N / RAIN V6</header><h1>Listening room</h1>
-<section><label for="source">Choose a mono or stereo recording from your device</label><input id="source" type="file" accept="audio/*"><audio id="original" controls aria-label="Original recording"></audio></section>
-<section><button id="render" disabled>Render local audition</button><p id="status" role="status">Your recording stays on this device.</p><audio id="master" controls aria-label="Rendered audition" hidden></audio></section></main><script type="module" src="studio.js"></script></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAIN V6 · Audio Operating System</title>
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="./" aria-label="RAIN V6 home">R∞N <span>V6</span></a><div class="brand-note">AUDIO OPERATING SYSTEM</div><div class="local">LOCAL WORKSPACE <span class="dot"></span></div></header>
+<main>
+  <div class="hero"><div class="eyebrow">COMMERCIAL EVOLUTION / DEVELOPMENT BUILD</div><h1>Everything after creation.</h1><p>One canonical session. From import through distribution. Artist-directed, local-first audio production.</p></div>
+  <div class="workspace">
+    <aside aria-label="Session workflow"><h2>Session workflow</h2><ol id="workflow"></ol><p class="muted">Unavailable capabilities are tracked, not simulated.</p></aside>
+    <div class="work">
+      <section id="import" class="panel"><div class="eyebrow">01 / SOURCE</div><h2>Start a song session</h2><p class="muted">Choose a mono or stereo recording. Development limit: 64 MiB and 180 seconds for local audition. Starting another song clears this temporary session.</p><label for="source">Original audio</label><input id="source" type="file" accept="audio/*"><p id="identity" class="mono muted" aria-live="polite">No session yet.</p><audio id="original" controls aria-label="Original recording" hidden></audio></section>
+      <section id="intent" class="panel"><div class="eyebrow">02 / ARTIST DIRECTION</div><h2>What should this song communicate?</h2><p class="muted">Capture musical intent in this session. Intelligent interpretation is not yet connected to the audition engine.</p><label for="direction">Creative direction</label><textarea id="direction" rows="4" maxlength="4000" placeholder="Keep the vocal intimate. Preserve the swing and the dynamic lift into the chorus." disabled></textarea><button id="save-direction" disabled>Save direction</button><p id="direction-state" class="muted" aria-live="polite"></p></section>
+      <section id="master" class="panel"><div class="eyebrow">06 / RENDERS</div><h2>RainDSP audition</h2><p class="muted">Local default-parameter PCM16 listening copy. Not a qualified master, intent-driven render, or delivery asset.</p><button id="render" disabled>Render local audition</button><p id="status" role="status">Choose a recording to begin.</p><audio id="master-audio" controls aria-label="Rendered audition" hidden></audio><dl id="measurements" hidden><dt>Sample peak</dt><dd id="peak"></dd><dt>RMS amplitude</dt><dd id="rms"></dd><dt>Output SHA-256</dt><dd id="output-hash" class="mono"></dd></dl></section>
+      <section id="release" class="panel"><div class="eyebrow">10 / RELEASE</div><h2>Release identity</h2><p class="muted">Local metadata draft only. Distribution providers are not connected in this build. Nothing will be submitted.</p><label for="title">Track title</label><input id="title" maxlength="200" disabled><label for="artist">Artist name</label><input id="artist" maxlength="200" disabled><button id="save-metadata" disabled>Save metadata</button><p id="metadata-state" class="muted" role="status"></p></section>
+      <section class="panel"><div class="eyebrow">SESSION / LINEAGE</div><h2>Session activity</h2><ol id="history"></ol><p class="muted">Memory only. No uploads, persistence, or commercial export. Closing or replacing this session discards its data.</p></section>
+    </div>
+  </div>
+</main>
+<footer>R∞N V6 · DISCERN-GEN · ThatGuy Productions / ARCOVEL Technologies International</footer>
+<script type="module" src="studio.js"></script>
+</body>
+</html>
