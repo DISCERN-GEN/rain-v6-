@@ -33,4 +33,15 @@ jobs:
         with:
           node-version: 22
       - name: Canonical session unit tests
-        run: node --test tests/session.test.mjs
+        shell: bash
+        run: |
+          set -o pipefail
+          node --test tests/session.test.mjs tests/faults.test.mjs 2>&1 | tee session-regression.log
+      - name: Publish session transcript
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: session-regression
+          path: session-regression.log
+          if-no-files-found: warn
+          retention-days: 14
