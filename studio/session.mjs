@@ -1,5 +1,6 @@
 // Session lifecycle, independent of the render engine. No storage or network.
 const digestPattern = /^[a-f0-9]{64}$/
+const validDigest = value => typeof value === 'string' && value.length === 64 && digestPattern.test(value)
 const required = (condition, message) => { if (!condition) throw new Error(message) }
 export const ENGINE_DIGEST = '6a127a2770aa1330871f4f47835b4c364051ef9b2135d0e048a55badd5b6d32e'
 export const CAPABILITIES = Object.freeze([
@@ -22,7 +23,7 @@ export function createSession({id, name, bytes, hash}) {
   required(typeof id === 'string' && id.length > 0, 'Session identifier required.')
   required(typeof name === 'string' && name.length > 0, 'Original filename required.')
   required(Number.isSafeInteger(bytes) && bytes > 0, 'Invalid original size.')
-  required(digestPattern.test(hash), 'Original SHA-256 required.')
+  required(validDigest(hash), 'Original SHA-256 required.')
   return withEvent({id, original:Object.freeze({name,bytes,hash}), revision:1,
     intent:'', title:'', artist:'', current:null, artifacts:Object.freeze([]),
     history:Object.freeze([])}, {}, 'import', {hash})
@@ -45,7 +46,7 @@ export function renderTicket(session) {
 export function attachAudition(session, ticket, {hash, frames, peak, rms}) {
   required(ticket.sessionId === session.id && ticket.revision === session.revision &&
     ticket.sourceHash === session.original.hash && ticket.engineHash === ENGINE_DIGEST, 'Stale or invalid render ticket.')
-  required(digestPattern.test(hash), 'Audition SHA-256 required.')
+  required(validDigest(hash), 'Audition SHA-256 required.')
   required(Number.isSafeInteger(frames) && frames > 0, 'Invalid frame count.')
   required(Number.isFinite(peak) && Number.isFinite(rms) && rms >= 0 && rms <= peak && peak <= 1, 'Invalid sample statistics.')
   const artifact = Object.freeze({kind:'audition', hash, frames, peak, rms, sampleRate:48000,
