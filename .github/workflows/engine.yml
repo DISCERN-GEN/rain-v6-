@@ -1,11 +1,47 @@
 name: RainDSP regression
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
 jobs:
   render:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node tests/render.cjs
+      - name: Engine smoke regression
+        shell: bash
+        run: |
+          set -o pipefail
+          node tests/render.cjs 2>&1 | tee rain-dsp-regression.log
+      - name: Publish regression transcript
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rain-dsp-regression
+          path: rain-dsp-regression.log
+          if-no-files-found: warn
+          retention-days: 14
+  session:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Canonical session unit tests
+        shell: bash
+        run: |
+          set -o pipefail
+          node --test tests/session.test.mjs tests/faults.test.mjs 2>&1 | tee session-regression.log
+      - name: Publish session transcript
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: session-regression
+          path: session-regression.log
+          if-no-files-found: warn
+          retention-days: 14
